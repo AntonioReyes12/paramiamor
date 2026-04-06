@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para el amor de mi vida ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.carta-img{
+    width:90px;
+    border-radius:10px;
+    margin:10px auto;
+    display:block;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* TARJETA PRINCIPAL */
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    max-width:380px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* IMAGEN MAS PEQUEÑA */
+.foto{
+    width:140px;
+    border-radius:15px;
+    margin:10px 0;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* TEXTO */
+#texto{
+    min-height:100px;
+    line-height:1.5;
+}
+
+/* BOTON */
+button{
+    margin-top:10px;
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4d6d;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* ===== TARJETITA ===== */
+
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:.5s;
+}
+
+.overlay.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.loveCard{
+    background:white;
+    color:#444;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+    transform:scale(0.5) rotateY(90deg);
+    transition:0.6s;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+.overlay.show .loveCard{
+    transform:scale(1) rotateY(0);
+}
+
+.loveCard h2{
+    color:#ff4d6d;
+}
+
+/* CORAZONES */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-120vh);opacity:0;}
+}
+/* BRILLO ROMANTICO DE FONDO */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 60%);
+    animation:shine 12s linear infinite;
+    top:-50%;
+    left:-50%;
+    pointer-events:none;
+}
+
+@keyframes shine{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+/* LATIDO SUAVE DE LA CARTA */
+.overlay.show .loveCard{
+    transform:scale(1) rotateY(0);
+    animation:latido 2.5s infinite;
+}
+
+@keyframes latido{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.03);}
+}
+
+/* PARTICULAS MAGICAS */
+.sparkle{
+    position:fixed;
+    color:white;
+    animation:spark 2s linear forwards;
+}
+
+@keyframes spark{
+    0%{opacity:1; transform:translateY(0) scale(1);}
+    100%{opacity:0; transform:translateY(-80px) scale(0.5);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Para el amor de mi vida ❤️</h1>
+
+    <img src="foto.jpg" class="foto">
+
+    <div id="texto"></div>
+
+    <button onclick="abrirCarta()">Abrir carta 💌</button>
+</div>
+
+<!-- TARJETITA -->
+<div class="overlay" id="overlay">
+    <div class="loveCard">
+        <h2>Mi carta para mi pequeña ❤️</h2>
+
+        <img src="carta.jpg" class="carta-img">
+
+        <!-- ✏️ EDITA ESTE TEXTO -->
+        <p>
+        Todavia me acuerdo del momento en que nos conocimos, desde entonces, no he podido separarme de ti.<br>
+
+        Gracias por cada sonrisa, cada abrazo y cada momento juntos.<br>
+
+        Prometo seguir amandote hasta que seamos viejitos, porque haces que todo sea un poco mas sencillo.<br>
+        Y aunque no te lo diga mucho
+        eres mi motor en esos días en los que no tengo ganas de nada.
+        Ojala verte sonreir como en esta foto toda la vida, porque cada vez que sonries Elena, no sabes la energía que me genera. 💕 <br><br>
+        Te amo y siempre te amare, porque ya sabes que para mi eres el amor de mi vida ❤️
+        </p>
+
+        <button onclick="cerrarCarta()">Cerrar</button>
+    </div>
+</div>
+
+<script>
+
+/* TEXTO QUE SE ESCRIBE SOLO */
+const mensaje =
+"Se que no soy la persona mas detallista del mundo...\n" +
+"pero eso no significa que no te piense a cada instante.\n\n" +
+"Sigo enamorado de ti como el primer día y como esos primeros meses conociendonos\n\n" +
+"Porque tú haces especial cada día de mi vida desde que llegaste❤️";
+
+let i=0;
+
+function escribir(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML +=
+        mensaje.charAt(i)==="\n"?"<br>":mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,40);
+    }
+}
+escribir();
+
+/* ABRIR CARTA */
+function abrirCarta(){
+    document.getElementById("overlay").classList.add("show");
+
+    // reproducir musica (permitido en iPhone)
+    const musica = document.getElementById("musica");
+    musica.volume = 0.4;
+    musica.play();
+
+    // crear chispitas romanticas
+    for(let i=0;i<20;i++){
+        crearSparkle();
+    }
+}
+
+/* CERRAR CARTA */
+function cerrarCarta(){
+    document.getElementById("overlay").classList.remove("show");
+}
+
+/* CORAZONES */
+function crearCorazon(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+
+function crearSparkle(){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=(60+Math.random()*20)+"vh";
+    s.style.fontSize=(10+Math.random()*15)+"px";
+
+    document.body.appendChild(s);
+
+    setTimeout(()=>s.remove(),2000);
+}
+
+setInterval(crearCorazon,350);
+
+</script>
+
+</body>
+</html>
